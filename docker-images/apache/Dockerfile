@@ -11,7 +11,13 @@ RUN openssl req -x509 -new -out /etc/ssl/certs/mycert.crt -keyout /etc/ssl/priva
 
 # Create user
 
-RUN useradd -rm -d /home/kristofer -s /bin/bash -g root -G sudo -u 1000 kristofer
+# Rename ubuntu user to kristofer
+
+RUN usermod -l kristofer ubuntu && \
+    usermod -d /home/kristofer -m kristofer && \
+    groupmod -n kristofer ubuntu
+
+RUN echo "kristofer ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 RUN mkdir -p /home/kristofer/.ssh
 
 # Overwrite configuration

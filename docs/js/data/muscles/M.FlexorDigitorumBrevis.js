@@ -13,7 +13,8 @@ export default new Muscle(
             new AnatomicStructure(
                 {
                     label: "processus medialis tuberis calcanei",
-                    notes: ["Via de <em>aponeurosis plantaris</em>"]
+                    notes: ["Via de <em>aponeurosis plantaris</em>"],
+                    conflictingWith: ["aponeurosis plantaris"],
                 }
             )
         ],
